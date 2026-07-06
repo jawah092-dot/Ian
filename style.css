@@ -1,0 +1,288 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5,#fff7fa);
+    overflow-x:hidden;
+    color:#ff3d81;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h3{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.hero h1{
+    font-size:70px;
+    color:#ff4f9a;
+    text-shadow:0 0 15px rgba(255,105,180,.5);
+}
+
+.subtitle{
+    margin-top:15px;
+    font-size:18px;
+    color:#666;
+    max-width:600px;
+}
+
+#countdown{
+    display:flex;
+    gap:15px;
+    margin-top:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.box{
+    width:95px;
+    height:95px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(255,105,180,.25);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.box span{
+    font-size:30px;
+    font-weight:bold;
+    color:#ff4f9a;
+}
+
+.box p{
+    font-size:14px;
+}
+
+button{
+    margin-top:40px;
+    padding:16px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ff5fa2;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 10px 20px rgba(255,105,180,.35);
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ff3d81;
+}
+
+.letter{
+    display:none;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+.card{
+    background:white;
+    max-width:750px;
+    width:100%;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 20px 45px rgba(255,105,180,.25);
+}
+
+.card h2{
+    text-align:center;
+    color:#ff3d81;
+    margin-bottom:25px;
+}
+
+.card h3{
+    text-align:center;
+    margin-top:30px;
+    color:#ff5fa2;
+}
+
+.card p{
+    font-size:18px;
+    line-height:1.9;
+    color:#555;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#ff5fa2;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:48px;
+}
+
+.hero h3{
+font-size:22px;
+}
+
+.box{
+width:80px;
+height:80px;
+}
+
+.box span{
+font-size:25px;
+}
+
+button{
+font-size:16px;
+padding:14px 28px;
+}
+
+.card{
+padding:25px;
+}
+
+.card p{
+font-size:16px;
+}
+
+}
+/* ===== Animasi Surat ===== */
+
+.letter.show{
+    display:flex;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== Background Hati ===== */
+
+#hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    left:0;
+    top:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    color:#ff6aa8;
+    font-size:22px;
+    animation:heartFall linear forwards;
+}
+
+@keyframes heartFall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+/* ===== Balon ===== */
+
+#balloons{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-2;
+}
+
+.balloon{
+    position:absolute;
+    width:50px;
+    height:65px;
+    background:#ff8ec2;
+    border-radius:50%;
+    animation:fly 12s linear infinite;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:60px;
+    background:#999;
+    left:24px;
+    top:60px;
+}
+
+@keyframes fly{
+
+0%{
+transform:translateY(120vh);
+}
+
+100%{
+transform:translateY(-150px);
+}
+
+}
+
+/* ===== Glow ===== */
+
+.card{
+
+animation:glow 3s infinite alternate;
+
+}
+
+@keyframes glow{
+
+from{
+
+box-shadow:0 0 20px rgba(255,105,180,.25);
+
+}
+
+to{
+
+box-shadow:0 0 45px rgba(255,20,147,.45);
+
+}
+
+}
+
+/* ===== Tombol ===== */
+
+button:active{
+
+transform:scale(.95);
+
+}
